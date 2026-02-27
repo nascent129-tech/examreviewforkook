@@ -1,0 +1,1932 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exam Review — กุ๊ก</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #fdf6ee;
+  --warm: #f5e6d0;
+  --teal: #2a9d8f;
+  --teal-dark: #1f7268;
+  --teal-light: #e8f5f3;
+  --coral: #e76f51;
+  --coral-light: #fdeee9;
+  --gold: #e9c46a;
+  --gold-light: #fdf3d7;
+  --navy: #264653;
+  --text: #2d3a3a;
+  --muted: #6b7c7c;
+  --white: #ffffff;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(42,157,143,0.10);
+  --shadow-card: 0 2px 16px rgba(38,70,83,0.08);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: var(--cream);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 16px;
+}
+
+/* ===== HEADER ===== */
+.header {
+  background: linear-gradient(135deg, var(--navy) 0%, var(--teal) 100%);
+  padding: 32px 20px 28px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute; inset: 0;
+  background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+.header-content { position: relative; z-index: 1; }
+.header h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 34px);
+  color: var(--white);
+  letter-spacing: 0.5px;
+  line-height: 1.3;
+}
+.header-sub {
+  color: rgba(255,255,255,0.8);
+  font-size: clamp(13px, 3vw, 16px);
+  margin-top: 6px;
+  font-weight: 600;
+}
+.header-topics {
+  margin-top: 14px;
+  display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+}
+.topic-badge {
+  background: rgba(255,255,255,0.15);
+  border: 1px solid rgba(255,255,255,0.3);
+  color: white;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.3px;
+}
+
+/* ===== NAV ===== */
+.nav-bar {
+  background: var(--white);
+  border-bottom: 2px solid var(--warm);
+  position: sticky; top: 0; z-index: 100;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+.nav-bar::-webkit-scrollbar { display: none; }
+.nav-inner {
+  display: flex; gap: 0;
+  min-width: max-content;
+  padding: 0 8px;
+}
+.nav-btn {
+  padding: 14px 16px;
+  border: none; background: none;
+  font-family: 'Nunito', sans-serif;
+  font-size: 13px; font-weight: 700;
+  color: var(--muted);
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-btn:hover { color: var(--teal); }
+.nav-btn.active { color: var(--teal); border-bottom-color: var(--teal); }
+
+/* ===== MAIN ===== */
+.main { max-width: 820px; margin: 0 auto; padding: 24px 16px 60px; }
+
+/* ===== SECTION ===== */
+.section { display: none; animation: fadeIn 0.3s ease; }
+.section.active { display: block; }
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+
+/* ===== SECTION TITLE ===== */
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(20px, 4vw, 26px);
+  color: var(--navy);
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--teal);
+  display: flex; align-items: center; gap: 10px;
+}
+.section-icon { font-size: 24px; }
+
+/* ===== CARD ===== */
+.card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+}
+.card-title {
+  font-size: 16px; font-weight: 800;
+  color: var(--navy);
+  margin-bottom: 14px;
+  display: flex; align-items: center; gap: 8px;
+}
+.card-title .dot {
+  width: 10px; height: 10px;
+  border-radius: 50%;
+  background: var(--teal);
+  flex-shrink: 0;
+}
+
+/* ===== TABLE ===== */
+.review-table {
+  width: 100%; border-collapse: collapse;
+  font-size: 14px;
+  border-radius: 12px; overflow: hidden;
+}
+.review-table th {
+  background: var(--navy);
+  color: white;
+  padding: 10px 14px;
+  text-align: left; font-weight: 700;
+  font-size: 13px;
+}
+.review-table td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--warm);
+  line-height: 1.6;
+  vertical-align: top;
+}
+.review-table tr:last-child td { border-bottom: none; }
+.review-table tr:nth-child(even) td { background: #f9f6f2; }
+.review-table code {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  padding: 2px 7px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 700;
+}
+
+/* ===== KEY TIPS BOX ===== */
+.tips-box {
+  background: linear-gradient(135deg, var(--gold-light) 0%, #fff9ed 100%);
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  margin-top: 16px;
+}
+.tips-box-title {
+  font-weight: 800; color: #b8860b;
+  font-size: 14px; margin-bottom: 10px;
+  display: flex; align-items: center; gap: 6px;
+}
+.tips-box ul { list-style: none; padding: 0; }
+.tips-box li {
+  font-size: 14px; line-height: 1.7;
+  padding: 4px 0 4px 22px;
+  position: relative; color: #5a4a1a;
+}
+.tips-box li::before {
+  content: '✦';
+  position: absolute; left: 0;
+  color: var(--gold); font-size: 11px;
+  top: 6px;
+}
+
+/* ===== VERB LIST ===== */
+.verb-list {
+  display: flex; flex-wrap: wrap; gap: 6px;
+  margin-top: 8px;
+}
+.verb-chip {
+  background: var(--teal-light);
+  color: var(--teal-dark);
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 13px; font-weight: 700;
+}
+
+/* ===== EXAMPLES ===== */
+.example-list { list-style: none; padding: 0; }
+.example-list li {
+  padding: 8px 0 8px 18px;
+  border-bottom: 1px dashed var(--warm);
+  font-size: 14px; line-height: 1.6;
+  position: relative;
+}
+.example-list li:last-child { border-bottom: none; }
+.example-list li::before {
+  content: '▸';
+  position: absolute; left: 0;
+  color: var(--teal); font-size: 13px;
+}
+.example-list em {
+  color: var(--coral);
+  font-style: normal; font-weight: 700;
+}
+.note { font-size: 12px; color: var(--muted); margin-top: 4px; }
+
+/* ===== PHRASAL VERB LIST ===== */
+.pv-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+  margin-top: 10px;
+}
+.pv-item {
+  background: var(--warm);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 14px;
+}
+.pv-item strong { color: var(--navy); }
+.pv-item span { color: var(--muted); font-size: 13px; }
+
+/* ===== READING PASSAGE ===== */
+.passage-box {
+  background: #f8f9fa;
+  border-left: 4px solid var(--teal);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 20px;
+  margin-bottom: 16px;
+  font-size: 15px; line-height: 1.8;
+}
+.passage-box h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px; color: var(--navy);
+  margin-bottom: 10px;
+}
+
+/* ===== EXERCISE ===== */
+.exercise-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-card);
+  border-top: 4px solid var(--teal);
+}
+.exercise-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 18px; color: var(--navy);
+  margin-bottom: 6px;
+}
+.exercise-subtitle {
+  font-size: 13px; color: var(--muted);
+  margin-bottom: 18px;
+}
+
+/* ===== MCQ ===== */
+.question-block { margin-bottom: 22px; }
+.question-text {
+  font-size: 15px; font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 10px; line-height: 1.5;
+}
+.options { display: flex; flex-direction: column; gap: 8px; }
+.option-btn {
+  background: var(--cream);
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  padding: 11px 16px;
+  text-align: left;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--text);
+  display: flex; align-items: center; gap: 10px;
+}
+.option-btn:hover:not(:disabled) { border-color: var(--teal); background: var(--teal-light); }
+.option-btn.correct { background: #e8f7f2; border-color: #2a9d8f; color: #1a6b60; }
+.option-btn.wrong { background: #fdeeed; border-color: #e63946; color: #c0392b; }
+.option-btn:disabled { cursor: default; }
+.option-letter {
+  width: 26px; height: 26px;
+  border-radius: 50%;
+  background: var(--warm);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 800;
+  flex-shrink: 0;
+}
+.option-btn.correct .option-letter { background: #2a9d8f; color: white; }
+.option-btn.wrong .option-letter { background: #e63946; color: white; }
+.feedback {
+  margin-top: 10px;
+  padding: 10px 14px;
+  border-radius: 10px;
+  font-size: 13px; font-weight: 600;
+  display: none;
+}
+.feedback.show { display: block; }
+.feedback.correct-fb { background: #e8f7f2; color: #1a6b60; border-left: 3px solid #2a9d8f; }
+.feedback.wrong-fb { background: #fdeeed; color: #c0392b; border-left: 3px solid #e63946; }
+
+/* ===== TRUE/FALSE ===== */
+.tf-block { margin-bottom: 18px; }
+.tf-statement {
+  font-size: 15px; line-height: 1.6;
+  color: var(--navy); font-weight: 600;
+  margin-bottom: 10px;
+}
+.tf-btns { display: flex; gap: 10px; }
+.tf-btn {
+  flex: 1;
+  padding: 11px;
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 800;
+  cursor: pointer;
+  transition: all 0.2s;
+  background: var(--cream);
+}
+.tf-btn.true-btn { color: #2a9d8f; }
+.tf-btn.false-btn { color: var(--coral); }
+.tf-btn:hover:not(:disabled) { transform: translateY(-1px); box-shadow: 0 3px 10px rgba(0,0,0,0.1); }
+.tf-btn.correct { background: #e8f7f2; border-color: #2a9d8f; color: #1a6b60; }
+.tf-btn.wrong { background: #fdeeed; border-color: #e63946; color: #c0392b; }
+.tf-btn:disabled { cursor: default; }
+
+/* ===== FILL BLANK ===== */
+.fill-row { margin-bottom: 16px; }
+.fill-q {
+  font-size: 15px; font-weight: 600;
+  color: var(--navy); margin-bottom: 8px;
+  line-height: 1.6;
+}
+.fill-input-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.fill-input {
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  padding: 9px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  width: 180px;
+  outline: none;
+  transition: border-color 0.2s;
+  background: var(--cream);
+}
+.fill-input:focus { border-color: var(--teal); background: var(--teal-light); }
+.fill-input.correct { border-color: #2a9d8f; background: #e8f7f2; color: #1a6b60; }
+.fill-input.wrong { border-color: #e63946; background: #fdeeed; color: #c0392b; }
+.fill-hint { font-size: 12px; color: var(--muted); }
+
+/* ===== DRAG DROP ===== */
+.drag-sentence { margin-bottom: 28px; }
+.drag-sentence-num {
+  font-size: 13px; color: var(--muted);
+  font-weight: 700; margin-bottom: 8px;
+}
+.drop-zone {
+  min-height: 50px;
+  border: 2px dashed var(--teal);
+  border-radius: 12px;
+  padding: 10px 12px;
+  display: flex; flex-wrap: wrap; gap: 6px;
+  align-items: center;
+  background: var(--teal-light);
+  margin-bottom: 12px;
+  transition: background 0.2s;
+}
+.drop-zone.drag-over { background: #c8ede9; }
+.dropped-word {
+  background: var(--teal);
+  color: white;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 14px; font-weight: 700;
+  cursor: grab;
+  user-select: none;
+  display: flex; align-items: center; gap: 6px;
+}
+.dropped-word .remove-word {
+  background: rgba(255,255,255,0.3);
+  border: none;
+  color: white;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-size: 11px;
+  display: flex; align-items: center; justify-content: center;
+  padding: 0;
+  flex-shrink: 0;
+}
+.word-bank {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 12px;
+}
+.word-chip {
+  background: var(--white);
+  border: 2px solid var(--teal);
+  color: var(--teal-dark);
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s;
+  user-select: none;
+}
+.word-chip:hover { background: var(--teal); color: white; }
+.word-chip.used { opacity: 0.35; pointer-events: none; }
+.drag-feedback {
+  margin-top: 8px; font-size: 13px; font-weight: 600;
+  display: none;
+}
+.drag-feedback.show { display: block; }
+
+/* ===== ERROR CORRECTION ===== */
+.error-block { margin-bottom: 20px; }
+.wrong-sentence {
+  background: #fff3f3;
+  border: 1px solid #f5c6c6;
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-size: 14px; color: #c0392b;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+.correct-input {
+  width: 100%;
+  border: 2px solid var(--warm);
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 600;
+  outline: none;
+  background: var(--cream);
+  transition: border-color 0.2s;
+}
+.correct-input:focus { border-color: var(--teal); background: var(--teal-light); }
+.correct-input.correct { border-color: #2a9d8f; background: #e8f7f2; color: #1a6b60; }
+.correct-input.wrong { border-color: #e63946; background: #fdeeed; color: #c0392b; }
+
+/* ===== BUTTONS ===== */
+.btn-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+.btn {
+  padding: 11px 22px;
+  border-radius: 10px;
+  font-family: 'Nunito', sans-serif;
+  font-size: 14px; font-weight: 800;
+  cursor: pointer;
+  border: none; transition: all 0.2s;
+}
+.btn-primary {
+  background: var(--teal);
+  color: white;
+}
+.btn-primary:hover { background: var(--teal-dark); transform: translateY(-1px); }
+.btn-secondary {
+  background: var(--warm);
+  color: var(--navy);
+}
+.btn-secondary:hover { background: #e8d5b8; }
+.btn-coral {
+  background: var(--coral);
+  color: white;
+}
+.btn-coral:hover { background: #c75b3e; }
+
+/* ===== SCORE ===== */
+.score-box {
+  background: linear-gradient(135deg, var(--teal) 0%, var(--teal-dark) 100%);
+  color: white;
+  border-radius: var(--radius);
+  padding: 20px;
+  text-align: center;
+  margin-top: 20px;
+  display: none;
+}
+.score-box.show { display: block; }
+.score-number { font-size: 48px; font-weight: 800; line-height: 1; }
+.score-label { font-size: 14px; opacity: 0.85; margin-top: 4px; }
+.score-msg { font-size: 16px; font-weight: 700; margin-top: 12px; }
+.score-breakdown {
+  margin-top: 16px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 10px;
+  padding: 14px;
+  text-align: left;
+}
+.score-breakdown-title { font-weight: 800; font-size: 13px; margin-bottom: 8px; opacity: 0.9; }
+.score-topic-row {
+  display: flex; justify-content: space-between;
+  font-size: 13px; padding: 4px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+.score-topic-row:last-child { border-bottom: none; }
+.score-bar-wrap { display: flex; align-items: center; gap: 8px; }
+.score-bar {
+  height: 6px; border-radius: 3px;
+  background: rgba(255,255,255,0.3);
+  width: 80px; overflow: hidden;
+}
+.score-bar-fill {
+  height: 100%; border-radius: 3px;
+  background: var(--gold);
+  transition: width 0.6s ease;
+}
+.needs-review {
+  background: rgba(233,196,106,0.25);
+  border: 1px solid var(--gold);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin-top: 14px;
+  font-size: 13px;
+}
+.needs-review-title { font-weight: 800; margin-bottom: 6px; }
+
+/* ===== PROGRESS ===== */
+.progress-bar-wrap {
+  background: var(--warm);
+  border-radius: 20px; height: 8px;
+  margin-bottom: 20px; overflow: hidden;
+}
+.progress-bar {
+  height: 100%; border-radius: 20px;
+  background: linear-gradient(90deg, var(--teal), var(--teal-dark));
+  transition: width 0.4s ease;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+  text-align: center;
+  padding: 28px 20px;
+  color: var(--muted);
+  font-size: 14px; font-weight: 600;
+}
+.footer span { color: var(--coral); }
+
+/* ===== ING HIGHLIGHT ===== */
+.ing-highlight {
+  background: linear-gradient(120deg, #fdf3d7 0%, #fde68a 100%);
+  color: var(--navy);
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 6px;
+  border-bottom: 2px solid var(--gold);
+  font-size: 1.05em;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 600px) {
+  .pv-grid { grid-template-columns: 1fr; }
+  .fill-input { width: 140px; }
+  .review-table { font-size: 13px; }
+  .review-table th, .review-table td { padding: 8px 10px; }
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-content">
+    <h1>📚 Exam Review — กุ๊ก</h1>
+    <div class="header-sub">prepared by kru Jaa ✨</div>
+    <div class="header-topics">
+      <span class="topic-badge">Causative Verbs</span>
+      <span class="topic-badge">Phrasal Verbs</span>
+      <span class="topic-badge">Gerund & Infinitives</span>
+      <span class="topic-badge">Making Requests</span>
+      <span class="topic-badge">Reading</span>
+    </div>
+  </div>
+</div>
+
+<nav class="nav-bar">
+  <div class="nav-inner">
+    <button class="nav-btn active" onclick="showSection('review')">📖 Review</button>
+    <button class="nav-btn" onclick="showSection('ex-causative')">① Causative</button>
+    <button class="nav-btn" onclick="showSection('ex-phrasal')">② Phrasal Verbs</button>
+    <button class="nav-btn" onclick="showSection('ex-gerund')">③ Gerund/Inf.</button>
+    <button class="nav-btn" onclick="showSection('ex-ing')">④ -ing Function</button>
+    <button class="nav-btn" onclick="showSection('ex-requests')">⑤ Requests</button>
+    <button class="nav-btn" onclick="showSection('ex-reading')">⑥ Reading</button>
+    <button class="nav-btn" onclick="showSection('ex-mixed')">🎯 Mixed Test</button>
+    <button class="nav-btn" onclick="showSection('dashboard')">📊 My Progress</button>
+  </div>
+</nav>
+
+<div class="main">
+
+<!-- ==============================
+     SECTION: REVIEW
+     ============================== -->
+<div id="review" class="section active">
+
+  <!-- Topic 1: Causative Verbs -->
+  <div class="section-title"><span class="section-icon">1️⃣</span> Causative Verbs</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>What are Causative Verbs?</div>
+    <p style="font-size:14px;line-height:1.8;color:var(--text);">
+      Causative Verbs are verbs used to show that <strong>someone causes another person to do something</strong> — by paying, asking, forcing, assigning, or persuading them.<br>
+      The subject is the <em style="color:var(--teal);font-style:normal;font-weight:700;">cause</em>, and the object performs the <em style="color:var(--teal);font-style:normal;font-weight:700;">action</em>.
+    </p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Active Structure (specified agent)</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Verb</th><th>Structure</th><th>Example</th></tr>
+      <tr><td><strong>MAKE</strong></td><td><code>make + obj + V1</code></td><td>My boss <em style="color:var(--coral);font-style:normal;">made</em> me <em style="color:var(--teal);font-style:normal;">work</em> overtime.</td></tr>
+      <tr><td><strong>HAVE</strong></td><td><code>have + obj + V1</code></td><td>She <em style="color:var(--coral);font-style:normal;">had</em> her assistant <em style="color:var(--teal);font-style:normal;">book</em> the tickets.</td></tr>
+      <tr><td><strong>LET</strong></td><td><code>let + obj + V1</code></td><td>Mom <em style="color:var(--coral);font-style:normal;">let</em> me <em style="color:var(--teal);font-style:normal;">stay</em> up late.</td></tr>
+      <tr><td><strong>GET</strong></td><td><code>get + obj + <u>TO</u> + V1</code></td><td>He <em style="color:var(--coral);font-style:normal;">got</em> his friend <em style="color:var(--teal);font-style:normal;">to help</em> him move.</td></tr>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;">⚠️ <strong>GET only</strong> requires <strong>TO</strong> before the verb. MAKE, HAVE, LET do NOT use TO.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>MAKE vs HAVE vs GET — Meaning Difference</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Verb</th><th>Meaning</th><th>Example</th></tr>
+      <tr><td><strong>MAKE</strong></td><td>Force (no choice)</td><td>The teacher <em style="color:var(--coral);font-style:normal;">made</em> us rewrite the essay.</td></tr>
+      <tr><td><strong>HAVE</strong></td><td>Assign / arrange formally</td><td>I'll <em style="color:var(--coral);font-style:normal;">have</em> the technician check your laptop.</td></tr>
+      <tr><td><strong>GET</strong></td><td>Persuade / convince</td><td>She <em style="color:var(--coral);font-style:normal;">got</em> her brother to wash the car.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Passive Structure (unspecified agent)</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Verb</th><th>Structure</th><th>Example</th></tr>
+      <tr><td><strong>HAVE</strong></td><td><code>have + obj + V3</code></td><td>I <em style="color:var(--coral);font-style:normal;">had</em> my car <em style="color:var(--teal);font-style:normal;">repaired</em>.</td></tr>
+      <tr><td><strong>GET</strong></td><td><code>get + obj + V3</code></td><td>She <em style="color:var(--coral);font-style:normal;">got</em> her nails <em style="color:var(--teal);font-style:normal;">done</em>.</td></tr>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;">In passive causative, we don't say who does the action — just that it was done.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Other Causative Verbs (+ someone + TO DO)</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Verb</th><th>Example</th></tr>
+      <tr><td><strong>ask</strong></td><td>She <em style="color:var(--coral);font-style:normal;">asked</em> her friend to help her.</td></tr>
+      <tr><td><strong>tell</strong></td><td>He <em style="color:var(--coral);font-style:normal;">told</em> me to wait outside.</td></tr>
+      <tr><td><strong>allow</strong></td><td>They <em style="color:var(--coral);font-style:normal;">allowed</em> us to leave early.</td></tr>
+      <tr><td><strong>force</strong></td><td>Nobody can <em style="color:var(--coral);font-style:normal;">force</em> you to do it.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">⭐ Key Tips — Causative Verbs</div>
+    <ul>
+      <li><strong>MAKE</strong> = force (no choice) | <strong>HAVE</strong> = assign (formal) | <strong>GET</strong> = persuade/convince</li>
+      <li>Easy trick: <strong>GET is the only one that needs TO</strong> in Active Structure.</li>
+      <li>Passive causative (HAVE/GET): always use <strong>V3</strong>, never TO.</li>
+      <li>Formula to remember: <em>HAVE/GET + thing + V3</em> → the thing was done by someone.</li>
+    </ul>
+  </div>
+
+  <!-- Topic 2: Phrasal Verbs -->
+  <div class="section-title" style="margin-top:36px;"><span class="section-icon">2️⃣</span> Phrasal Verbs</div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>What are Phrasal Verbs?</div>
+    <p style="font-size:14px;line-height:1.8;">A phrasal verb = <strong>main verb + particle</strong> (up, down, in, out…). Together they create a <strong>new meaning</strong> different from the original verb.</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Phrasal Verbs with UP</div>
+    <div class="pv-grid">
+      <div class="pv-item"><strong>take up</strong> <span>— start a new activity/hobby</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">เริ่มต้นกิจกรรมใหม่</span><br><em style="font-size:13px;color:var(--muted);">She took up yoga last month.</em></div>
+      <div class="pv-item"><strong>give up</strong> <span>— quit / stop trying</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">เลิก / ยอมแพ้</span><br><em style="font-size:13px;color:var(--muted);">Don't give up! You can do it.</em></div>
+      <div class="pv-item"><strong>make up</strong> <span>— invent / fabricate a story</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">แต่งขึ้น / โกหก</span><br><em style="font-size:13px;color:var(--muted);">He made up a story to avoid trouble.</em></div>
+      <div class="pv-item"><strong>look up</strong> <span>— search for information</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ค้นหาข้อมูล</span><br><em style="font-size:13px;color:var(--muted);">Look up the word in the dictionary.</em></div>
+      <div class="pv-item"><strong>show up</strong> <span>— arrive / appear</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">มาถึง / ปรากฏตัว</span><br><em style="font-size:13px;color:var(--muted);">She finally showed up at 9 pm.</em></div>
+      <div class="pv-item"><strong>keep up</strong> <span>— maintain the same level/speed</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ทำต่อเนื่อง / รักษามาตรฐาน</span><br><em style="font-size:13px;color:var(--muted);">Keep up the good work!</em></div>
+      <div class="pv-item"><strong>blow up</strong> <span>— explode</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ระเบิด</span><br><em style="font-size:13px;color:var(--muted);">The balloon blew up.</em></div>
+      <div class="pv-item"><strong>get up</strong> <span>— get out of bed / rise</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ลุกจากเตียง</span><br><em style="font-size:13px;color:var(--muted);">I get up at 6 every morning.</em></div>
+      <div class="pv-item"><strong>end up</strong> <span>— finally be in a situation</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ลงเอย / จบลงที่</span><br><em style="font-size:13px;color:var(--muted);">We ended up going home early.</em></div>
+      <div class="pv-item"><strong>set up</strong> <span>— arrange / establish / prepare</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">จัดวาง / จัดตั้ง / เตรียมการ</span><br><em style="font-size:13px;color:var(--muted);">They set up the event beautifully.</em></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Phrasal Verbs with DOWN</div>
+    <div class="pv-grid">
+      <div class="pv-item"><strong>break down</strong> <span>— stop working / malfunction</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">หยุดทำงาน / พัง</span><br><em style="font-size:13px;color:var(--muted);">The car broke down on the highway.</em></div>
+      <div class="pv-item"><strong>cut down</strong> <span>— reduce</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ลด</span><br><em style="font-size:13px;color:var(--muted);">You should cut down on sugar.</em></div>
+      <div class="pv-item"><strong>let somebody down</strong> <span>— disappoint</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ทำให้ผิดหวัง</span><br><em style="font-size:13px;color:var(--muted);">Don't let me down!</em></div>
+      <div class="pv-item"><strong>put down</strong> <span>— place something on a surface</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">วางสิ่งของลง</span><br><em style="font-size:13px;color:var(--muted);">Put down your bags and rest.</em></div>
+      <div class="pv-item"><strong>settle down</strong> <span>— establish a permanent home</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ตั้งรกราก / ปักหลัก</span><br><em style="font-size:13px;color:var(--muted);">They settled down in Chiang Mai.</em></div>
+      <div class="pv-item"><strong>slow down</strong> <span>— reduce speed</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ทำให้ช้าลง</span><br><em style="font-size:13px;color:var(--muted);">Slow down! You're driving too fast.</em></div>
+      <div class="pv-item"><strong>turn down</strong> <span>— lower volume / reject</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ลดเสียง / ปฏิเสธ</span><br><em style="font-size:13px;color:var(--muted);">Please turn down the music.</em></div>
+      <div class="pv-item"><strong>write down</strong> <span>— record in writing</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">เขียนลง / จดบันทึก</span><br><em style="font-size:13px;color:var(--muted);">Write down the important notes.</em></div>
+      <div class="pv-item"><strong>play down</strong> <span>— make something seem less important</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ทำให้ดูไม่สำคัญ</span><br><em style="font-size:13px;color:var(--muted);">He played down the issue.</em></div>
+      <div class="pv-item"><strong>set down</strong> <span>— record / write something down</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">บันทึก / เขียนลง</span><br><em style="font-size:13px;color:var(--muted);">Set down your thoughts on paper.</em></div>
+      <div class="pv-item"><strong>wear down</strong> <span>— exhaust / erode gradually</span><br><span style="font-size:12px;color:var(--teal-dark);font-weight:700;">ทำให้เหนื่อย / ทำให้สึกหรอ</span><br><em style="font-size:13px;color:var(--muted);">The long walk wore me down.</em></div>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">⭐ Key Tips — Phrasal Verbs</div>
+    <ul>
+      <li><strong>UP</strong> often suggests: starting, increasing, completing, or appearing.</li>
+      <li><strong>DOWN</strong> often suggests: reducing, stopping, failing, or recording.</li>
+      <li>Always memorize phrasal verbs as <strong>verb + particle pairs</strong> with meaning — never just the verb alone.</li>
+      <li>Some phrasal verbs are separable: <em>turn down the music</em> = <em>turn the music down</em> ✓</li>
+    </ul>
+  </div>
+
+  <!-- Topic 3: Gerund & Infinitives -->
+  <div class="section-title" style="margin-top:36px;"><span class="section-icon">3️⃣</span> Gerund & Infinitives</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>What is a Gerund?</div>
+    <p style="font-size:14px;line-height:1.8;margin-bottom:12px;">A <strong>Gerund</strong> is a verb in <strong>-ing form</strong> that functions as a <strong>noun</strong> in a sentence.</p>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Position</th><th>Example</th></tr>
+      <tr><td><strong>Subject</strong></td><td><em style="color:var(--coral);font-style:normal;">Swimming</em> is good for people with movement limitations.</td></tr>
+      <tr><td><strong>Object</strong></td><td>Ben hates <em style="color:var(--coral);font-style:normal;">having</em> lunch by himself.</td></tr>
+      <tr><td><strong>After preposition</strong></td><td>Pete is looking forward to <em style="color:var(--coral);font-style:normal;">meeting</em> you.</td></tr>
+      <tr><td><strong>Complement</strong></td><td>All you need to do is <em style="color:var(--coral);font-style:normal;">looking</em> professional.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Three Roles of the -ing Form</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Role</th><th>Examples</th></tr>
+      <tr><td><strong>1) Gerund (Noun)</strong></td><td><em style="color:var(--coral);font-style:normal;">Swimming</em> is my favourite hobby. (Subject)<br>I love <em style="color:var(--coral);font-style:normal;">cooking</em> Thai food. (Object)<br>She is interested in <em style="color:var(--coral);font-style:normal;">learning</em> English. (After preposition)</td></tr>
+      <tr><td><strong>2) Continuous Verb</strong></td><td>She is <em style="color:var(--coral);font-style:normal;">eating</em> a sandwich right now.<br>He was <em style="color:var(--coral);font-style:normal;">watching</em> TV when I called.<br>I've been <em style="color:var(--coral);font-style:normal;">coming</em> here for 15 years.</td></tr>
+      <tr><td><strong>3) Adjective</strong></td><td>This class looks a little <em style="color:var(--coral);font-style:normal;">boring</em>. (modifies "class")<br>This is an <em style="color:var(--coral);font-style:normal;">amazing</em> restaurant. (modifies "restaurant")<br>The menu is really <em style="color:var(--coral);font-style:normal;">confusing</em>. (modifies "menu")</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Spelling Rules for -ing</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Rule</th><th>Principle</th><th>Examples</th></tr>
+      <tr><td><strong>Rule 1</strong></td><td>Most verbs → add -ing directly</td><td>work → <em style="color:var(--coral);font-style:normal;">working</em>, play → <em style="color:var(--coral);font-style:normal;">playing</em></td></tr>
+      <tr><td><strong>Rule 2</strong></td><td>Ends in -e → drop e, add -ing</td><td>drive → <em style="color:var(--coral);font-style:normal;">driving</em>, make → <em style="color:var(--coral);font-style:normal;">making</em></td></tr>
+      <tr><td><strong>Rule 3</strong></td><td>1 syllable, short vowel + 1 consonant → double consonant + -ing</td><td>sit → <em style="color:var(--coral);font-style:normal;">sitting</em>, run → <em style="color:var(--coral);font-style:normal;">running</em></td></tr>
+      <tr><td><strong>Rule 4</strong></td><td>Ends in -ie → change ie to y, add -ing</td><td>die → <em style="color:var(--coral);font-style:normal;">dying</em>, lie → <em style="color:var(--coral);font-style:normal;">lying</em></td></tr>
+      <tr><td><strong>Rule 5</strong></td><td>Ends in -ee → add -ing directly</td><td>agree → <em style="color:var(--coral);font-style:normal;">agreeing</em>, free → <em style="color:var(--coral);font-style:normal;">freeing</em></td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Verbs followed by Gerund ONLY</div>
+    <div class="verb-list">
+      <span class="verb-chip">admit</span><span class="verb-chip">adore</span><span class="verb-chip">anticipate</span><span class="verb-chip">appreciate</span><span class="verb-chip">avoid</span><span class="verb-chip">celebrate</span><span class="verb-chip">confess</span><span class="verb-chip">consider</span><span class="verb-chip">contemplate</span><span class="verb-chip">delay</span><span class="verb-chip">deny</span><span class="verb-chip">describe</span><span class="verb-chip">detest</span><span class="verb-chip">dislike</span><span class="verb-chip">discuss</span><span class="verb-chip">dread</span><span class="verb-chip">endure</span><span class="verb-chip">enjoy</span><span class="verb-chip">escape</span><span class="verb-chip">excuse</span><span class="verb-chip">face</span><span class="verb-chip">fancy</span><span class="verb-chip">finish</span><span class="verb-chip">forgive</span><span class="verb-chip">imagine</span><span class="verb-chip">involve</span><span class="verb-chip">justify</span><span class="verb-chip">keep</span><span class="verb-chip">mention</span><span class="verb-chip">mind</span><span class="verb-chip">miss</span><span class="verb-chip">omit</span><span class="verb-chip">practise</span><span class="verb-chip">quit</span><span class="verb-chip">recall</span><span class="verb-chip">recommend</span><span class="verb-chip">regret</span><span class="verb-chip">report</span><span class="verb-chip">resent</span><span class="verb-chip">resist</span><span class="verb-chip">risk</span><span class="verb-chip">suggest</span><span class="verb-chip">understand</span>
+    </div>
+    <ul class="example-list" style="margin-top:12px;">
+      <li>I enjoy <em>cooking</em> Thai food.</li>
+      <li>He suggested <em>going</em> to the new restaurant.</li>
+      <li>They avoided <em>making</em> eye contact.</li>
+      <li>She keeps <em>interrupting</em> me!</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>What is a To Infinitive?</div>
+    <p style="font-size:14px;line-height:1.8;margin-bottom:12px;">A <strong>To Infinitive</strong> = <strong>to + verb (base form)</strong>, e.g. <em style="color:var(--coral);font-style:normal;">to walk, to talk, to eat, to sit</em></p>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Position</th><th>Example</th></tr>
+      <tr><td><strong>Subject</strong></td><td><em style="color:var(--coral);font-style:normal;">To swim</em> is good for people with movement limitations.</td></tr>
+      <tr><td><strong>Object</strong></td><td>Ranna doesn't like <em style="color:var(--coral);font-style:normal;">to go</em> out with you.</td></tr>
+      <tr><td><strong>Complement</strong></td><td>This is the worst way <em style="color:var(--coral);font-style:normal;">to get</em> to our destination.</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Verbs followed by Infinitive (TO + V1) ONLY</div>
+    <div class="verb-list">
+      <span class="verb-chip">afford</span><span class="verb-chip">agree</span><span class="verb-chip">appear</span><span class="verb-chip">arrange</span><span class="verb-chip">ask</span><span class="verb-chip">care</span><span class="verb-chip">choose</span><span class="verb-chip">claim</span><span class="verb-chip">come</span><span class="verb-chip">consent</span><span class="verb-chip">dare</span><span class="verb-chip">decide</span><span class="verb-chip">demand</span><span class="verb-chip">deserve</span><span class="verb-chip">determine</span><span class="verb-chip">elect</span><span class="verb-chip">endeavour</span><span class="verb-chip">expect</span><span class="verb-chip">fail</span><span class="verb-chip">hesitate</span><span class="verb-chip">hope</span><span class="verb-chip">learn</span><span class="verb-chip">long</span><span class="verb-chip">manage</span><span class="verb-chip">mean</span><span class="verb-chip">need</span><span class="verb-chip">offer</span><span class="verb-chip">plan</span><span class="verb-chip">prepare</span><span class="verb-chip">pretend</span><span class="verb-chip">promise</span><span class="verb-chip">refuse</span><span class="verb-chip">resolve</span><span class="verb-chip">say</span><span class="verb-chip">seem</span><span class="verb-chip">tend</span><span class="verb-chip">threaten</span><span class="verb-chip">want</span><span class="verb-chip">wish</span>
+    </div>
+    <ul class="example-list" style="margin-top:12px;">
+      <li>She decided <em>to study</em> abroad.</li>
+      <li>We hope <em>to visit</em> Japan someday.</li>
+      <li>He promised <em>to come</em> on time.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Verbs that take BOTH Gerund &amp; Infinitive</div>
+    <div class="verb-list" style="margin-bottom:14px;">
+      <span class="verb-chip">attempt</span><span class="verb-chip">begin</span><span class="verb-chip">cease</span><span class="verb-chip">continue</span><span class="verb-chip">forbid</span><span class="verb-chip">forget</span><span class="verb-chip">go on</span><span class="verb-chip">hate</span><span class="verb-chip">hear</span><span class="verb-chip">like</span><span class="verb-chip">love</span><span class="verb-chip">permit</span><span class="verb-chip">prefer</span><span class="verb-chip">propose</span><span class="verb-chip">regret</span><span class="verb-chip">remember</span><span class="verb-chip">see</span><span class="verb-chip">start</span><span class="verb-chip">stop</span><span class="verb-chip">try</span><span class="verb-chip">watch</span>
+    </div>
+    <p style="font-size:13px;color:var(--muted);margin-bottom:12px;">⚠️ Some of these verbs <strong>change meaning</strong> depending on which form follows. See the table below:</p>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Verb</th><th>+ Gerund (V-ing)</th><th>+ Infinitive (to V)</th></tr>
+      <tr>
+        <td><strong>STOP</strong></td>
+        <td><em style="color:var(--teal);font-style:normal;">Quit / end</em> that action<br><small>Please stop <u>watching</u> this movie. (เลิกดูหนัง)</small></td>
+        <td><em style="color:var(--teal);font-style:normal;">Pause in order to</em> do sth else<br><small>She stopped <u>to watch</u> the movie. (หยุดเพื่อดูหนัง)</small></td>
+      </tr>
+      <tr>
+        <td><strong>REMEMBER</strong></td>
+        <td><em style="color:var(--teal);font-style:normal;">Recall a past</em> action (already done)<br><small>I remember <u>bringing</u> a book. (จำได้ว่าเอามาแล้ว)</small></td>
+        <td><em style="color:var(--teal);font-style:normal;">Don't forget to do</em> sth (upcoming)<br><small>Remember <u>to bring</u> a book. (อย่าลืมเอามา)</small></td>
+      </tr>
+      <tr>
+        <td><strong>FORGET</strong></td>
+        <td><em style="color:var(--teal);font-style:normal;">Forget a past</em> event (already happened)<br><small>I forgot <u>watching</u> this movie. (ลืมว่าเคยดูแล้ว)</small></td>
+        <td><em style="color:var(--teal);font-style:normal;">Fail to do</em> sth (upcoming task)<br><small>I forgot <u>to watch</u> this movie. (ลืมที่จะดู)</small></td>
+      </tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">⭐ Key Tips — Gerund & Infinitives</div>
+    <ul>
+      <li>After a <strong>preposition</strong>, always use <strong>Gerund (-ing)</strong>. (e.g., interested <u>in learning</u>, good <u>at speaking</u>)</li>
+      <li><em>to</em> in <strong>infinitive</strong> ≠ preposition "to". → looking forward <u>to meeting</u> you ✓ (preposition "to" → use -ing)</li>
+      <li>Verbs of <strong>feeling/dislike/preference</strong> → usually Gerund. Verbs of <strong>decision/plan/intention</strong> → usually Infinitive.</li>
+      <li><strong>STOP/REMEMBER/FORGET</strong>: Gerund = refers to a <em>past</em> action; Infinitive = refers to a <em>future/upcoming</em> action.</li>
+    </ul>
+  </div>
+
+  <!-- Topic 4: Making Requests -->
+  <div class="section-title" style="margin-top:36px;"><span class="section-icon">4️⃣</span> Making Requests</div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>How to Make Requests</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Pattern</th><th>Formality</th><th>Example</th></tr>
+      <tr><td><code>Can you…?</code></td><td>Informal (casual)</td><td>Can you help me carry this?</td></tr>
+      <tr><td><code>Could you…?</code></td><td>Polite</td><td>Could you open the door for me?</td></tr>
+      <tr><td><code>Would you…?</code></td><td>Polite</td><td>Would you pass me the salt?</td></tr>
+      <tr><td><code>Would you mind…?</code></td><td>Very Polite</td><td>Would you mind turning down the music?</td></tr>
+      <tr><td><code>Do you mind…?</code></td><td>Polite</td><td>Do you mind making me a cup of coffee?</td></tr>
+    </table>
+    </div>
+    <p class="note" style="margin-top:10px;">⚠️ After <strong>Would you mind / Do you mind</strong>, always use <strong>Gerund (-ing)</strong>!</p>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Accepting Requests</div>
+    <div class="pv-grid">
+      <div class="pv-item"><strong>Sure!</strong> / Sure, no problem.</div>
+      <div class="pv-item"><strong>Of course!</strong></div>
+      <div class="pv-item"><strong>Of course not.</strong> <span>(for "mind" questions)</span></div>
+      <div class="pv-item"><strong>No problem.</strong></div>
+      <div class="pv-item"><strong>I'll go and do it now.</strong></div>
+      <div class="pv-item"><strong>Yes, of course. Here you are.</strong></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Declining Requests</div>
+    <div class="pv-grid">
+      <div class="pv-item"><strong>I'm sorry, I can't.</strong></div>
+      <div class="pv-item"><strong>I'd like to, but…</strong> <span>(give reason)</span></div>
+      <div class="pv-item"><strong>I'm afraid I can't at the moment.</strong></div>
+      <div class="pv-item"><strong>Ask me again in three months.</strong></div>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">⭐ Key Tips — Making Requests</div>
+    <ul>
+      <li><strong>Can</strong> = informal | <strong>Could / Would you</strong> = polite | <strong>Would you mind / Do you mind</strong> = very polite</li>
+      <li>After <strong>Would you mind</strong> / <strong>Do you mind</strong> → must use <strong>Gerund (-ing)</strong> always!</li>
+      <li>Answering "Would/Do you mind…?" → say <strong>"No, not at all"</strong> or <strong>"Of course not"</strong> to AGREE. (No = I'm happy to help!)</li>
+      <li>To be extra polite: add <strong>please</strong> at the start or end of the request.</li>
+    </ul>
+  </div>
+
+  <!-- Topic 5: Reading -->
+  <div class="section-title" style="margin-top:36px;"><span class="section-icon">5️⃣</span> Reading: Technology Fails</div>
+
+  <div class="card">
+    <div class="passage-box">
+      <h3>Google's Glassy Flop</h3>
+      <p>Google Glass was introduced by Google in 2013. The device was a voice-activated wearable computer. It was designed to be worn like a set of eyeglasses by its inventors. Users were able to access the internet, use special applications, take pictures, and record videos without using their hands. At the beginning, Google Glass was advertised as a groundbreaking invention. The device was admired by fans of high-tech electronics even before it went on sale. However, after its launch, problems were found. First, while remarkably useful, customers complained the device was awkward to wear and use. Second, people feared the device would violate privacy. After all, users could take pictures and videos of anything they saw. Finally, with a price of 1,500 USD, most people couldn't afford it. Rather than getting Google Glass, one could simply buy a much cheaper smartphone that did the same things. Regardless of all the negativity, Google is still hopeful about the technology. The company even launched a new version in 2019.</p>
+    </div>
+    <div class="passage-box">
+      <h3>Nokia's Gaming Blunder</h3>
+      <p>Nokia was once one of the world's most successful cell phone companies. Its phones were used by people everywhere. Then, in the early 2000s, the first smartphones started hitting the market. Nokia understood the shift in technology and started releasing its own smartphones. The first smartphone models created by Nokia's developers were popular with adults. Then, as a way to gain younger customers, Nokia launched the N-Gage gaming smartphone in 2003. At that time, many teens carried both a portable gaming device and a portable phone. Nokia researchers thought it made sense to combine both devices into one. Young customers were hopeful about the N-Gage before it came out. Upon its release, though, the device was quickly labeled a failure. The device was hated because its awkward controls made it hard to operate, it had poor functionality, a low number of games, and poor battery life. The N-Gage failed to sell; Nokia admitted it was a failure and stopped production in 2005.</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Key Vocabulary</div>
+    <div style="overflow-x:auto;">
+    <table class="review-table">
+      <tr><th>Word</th><th>Meaning</th></tr>
+      <tr><td><strong>wearable</strong></td><td>designed to be worn on the body</td></tr>
+      <tr><td><strong>groundbreaking</strong></td><td>innovative; revolutionary</td></tr>
+      <tr><td><strong>violate</strong></td><td>to break a rule or right</td></tr>
+      <tr><td><strong>privacy</strong></td><td>the right to keep personal information or actions secret</td></tr>
+      <tr><td><strong>functionality</strong></td><td>the range of functions or abilities something has</td></tr>
+      <tr><td><strong>portable</strong></td><td>easy to carry around</td></tr>
+      <tr><td><strong>regardless</strong></td><td>despite; without being affected by</td></tr>
+      <tr><td><strong>blunder</strong></td><td>a serious or embarrassing mistake</td></tr>
+      <tr><td><strong>awkward</strong></td><td>uncomfortable; difficult to use or deal with</td></tr>
+      <tr><td><strong>affordable</strong></td><td>reasonably priced; within people's budget</td></tr>
+      <tr><td><strong>launch</strong></td><td>to introduce a new product to the public</td></tr>
+      <tr><td><strong>battery life</strong></td><td>how long a battery lasts before it needs recharging</td></tr>
+    </table>
+    </div>
+  </div>
+
+  <div class="tips-box">
+    <div class="tips-box-title">⭐ Key Tips — Reading Comprehension</div>
+    <ul>
+      <li>Read the <strong>questions first</strong>, then scan the passage for answers — saves time!</li>
+      <li>หากเจอคำถาม <strong>"NOT / EXCEPT"</strong> ต้องระวัง — ตอบสิ่งที่ไม่ได้กล่าวถึง</li>
+      <li>Key words in questions = key words to scan for in the passage.</li>
+      <li>Don't answer from general knowledge — always answer from what the passage says.</li>
+    </ul>
+  </div>
+
+</div>
+
+<!-- ==============================
+     SECTION: EX CAUSATIVE
+     ============================== -->
+<div id="ex-causative" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: Causative Verbs</div>
+
+  <!-- Part A: Choose the correct word -->
+  <div class="exercise-card">
+    <div class="exercise-title">Part A — Choose the Correct Word</div>
+    <div class="exercise-subtitle">Select the correct causative verb: let / make / have / get</div>
+    <div id="causative-a-questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkCausativeA()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetCausativeA()">Reset</button>
+    </div>
+    <div id="causative-a-score" class="score-box"></div>
+  </div>
+
+  <!-- Part B: Error Correction -->
+  <div class="exercise-card">
+    <div class="exercise-title">Part B — Correct the Sentences</div>
+    <div class="exercise-subtitle">Each sentence has one error. Type the corrected sentence below.</div>
+
+    <div class="error-block">
+      <div class="wrong-sentence">❌ She made him to clean the room.</div>
+      <input class="correct-input" id="ec1" placeholder="Type the correct sentence…">
+      <div id="ec1-fb" class="feedback"></div>
+    </div>
+    <div class="error-block">
+      <div class="wrong-sentence">❌ I got my car fix yesterday.</div>
+      <input class="correct-input" id="ec2" placeholder="Type the correct sentence…">
+      <div id="ec2-fb" class="feedback"></div>
+    </div>
+    <div class="error-block">
+      <div class="wrong-sentence">❌ They let her to go home early.</div>
+      <input class="correct-input" id="ec3" placeholder="Type the correct sentence…">
+      <div id="ec3-fb" class="feedback"></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkErrorCorrection()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetErrorCorrection()">Reset</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: EX PHRASAL
+     ============================== -->
+<div id="ex-phrasal" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: Phrasal Verbs</div>
+  <div class="exercise-card">
+    <div class="exercise-title">Fill in the Blanks</div>
+    <div class="exercise-subtitle">Type the correct phrasal verb for each sentence.</div>
+    <div id="phrasal-questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkPhrasal()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetPhrasal()">Reset</button>
+    </div>
+    <div id="phrasal-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: EX GERUND
+     ============================== -->
+<div id="ex-gerund" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: Gerund & Infinitives</div>
+  <div class="exercise-card">
+    <div class="exercise-title">Choose: Gerund or Infinitive</div>
+    <div class="exercise-subtitle">Click the correct form for each sentence.</div>
+    <div id="gerund-questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkGerund()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetGerund()">Reset</button>
+    </div>
+    <div id="gerund-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: EX -ING FUNCTION
+     ============================== -->
+<div id="ex-ing" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: -ing Function</div>
+  <div class="exercise-card">
+    <div class="exercise-title">Gerund, Verb, or Adjective?</div>
+    <div class="exercise-subtitle">The highlighted word ends in <strong>-ing</strong>. Identify its function in the sentence.</div>
+    <div id="ing-questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkIng()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetIng()">Reset</button>
+    </div>
+    <div id="ing-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: EX REQUESTS (Drag & Drop)
+     ============================== -->
+<div id="ex-requests" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: Making Requests</div>
+  <div class="exercise-card">
+    <div class="exercise-title">Sentence Builder</div>
+    <div class="exercise-subtitle">Click words from the bank to build the correct sentence. Click a word in the answer zone to remove it.</div>
+    <div id="drag-sentences"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkAllDrag()">Check All</button>
+      <button class="btn btn-secondary" onclick="resetAllDrag()">Reset All</button>
+    </div>
+    <div id="drag-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: EX READING
+     ============================== -->
+<div id="ex-reading" class="section">
+  <div class="section-title"><span class="section-icon">✏️</span> Exercise: Reading Comprehension</div>
+
+  <!-- MCQ -->
+  <div class="exercise-card">
+    <div class="exercise-title">Part A — Multiple Choice (6 Questions)</div>
+    <div class="exercise-subtitle">Choose the best answer for each question.</div>
+    <div id="reading-mcq"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkReadingMCQ()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetReadingMCQ()">Reset</button>
+    </div>
+    <div id="reading-mcq-score" class="score-box"></div>
+  </div>
+
+  <!-- True/False -->
+  <div class="exercise-card">
+    <div class="exercise-title">Part B — True / False (4 Questions)</div>
+    <div class="exercise-subtitle">Read each statement and decide if it is True or False based on the passages.</div>
+    <div id="reading-tf"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkTF()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetTF()">Reset</button>
+    </div>
+    <div id="tf-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: MIXED TEST
+     ============================== -->
+<div id="ex-mixed" class="section">
+  <div class="section-title"><span class="section-icon">🎯</span> Mixed Test</div>
+  <div class="exercise-card">
+    <div class="exercise-title">Mixed Test — 5 Questions</div>
+    <div class="exercise-subtitle">All topics combined. Choose the best answer.</div>
+    <div id="mixed-questions"></div>
+    <div class="btn-row">
+      <button class="btn btn-primary" onclick="checkMixed()">Check Answers</button>
+      <button class="btn btn-secondary" onclick="resetMixed()">Reset</button>
+    </div>
+    <div id="mixed-score" class="score-box"></div>
+  </div>
+</div>
+
+<!-- ==============================
+     SECTION: DASHBOARD
+     ============================== -->
+<div id="dashboard" class="section">
+  <div class="section-title"><span class="section-icon">📊</span> My Progress</div>
+  <div class="card">
+    <div class="card-title"><span class="dot"></span>Score Summary</div>
+    <p style="font-size:14px;color:var(--muted);margin-bottom:16px;">Complete exercises to see your scores here.</p>
+    <div id="dashboard-content"></div>
+  </div>
+  <div class="card" id="weak-topics-card" style="display:none;">
+    <div class="card-title"><span class="dot" style="background:var(--coral);"></span>Topics to Review More</div>
+    <div id="weak-topics-list"></div>
+  </div>
+</div>
+
+</div><!-- end main -->
+
+<div class="footer">
+  Good luck with your exam! 🍀 &nbsp; Made with <span>♥</span> by kru Jaa
+</div>
+
+<script>
+// ============================================================
+// NAVIGATION
+// ============================================================
+function showSection(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  const btns = document.querySelectorAll('.nav-btn');
+  btns.forEach(b => { if(b.getAttribute('onclick').includes(id)) b.classList.add('active'); });
+  if(id === 'dashboard') updateDashboard();
+  window.scrollTo({top: 0, behavior: 'smooth'});
+}
+
+// ============================================================
+// SCORE STORAGE
+// ============================================================
+const scores = {
+  causativeA: null, phrasal: null,
+  gerund: null, ing: null, drag: null,
+  readingMCQ: null, readingTF: null,
+  mixed: null
+};
+
+function saveScore(key, correct, total) {
+  scores[key] = { correct, total, pct: Math.round(correct/total*100) };
+}
+
+// ============================================================
+// PART A: CAUSATIVE VERBS — MCQ Fill
+// ============================================================
+const causativeAData = [
+  { q: "My boss _______ me work overtime last night. (บังคับ)", opts: ['let','make','made','had'], ans: 'made', hint: 'Force with no choice → MAKE, past tense = made' },
+  { q: "Could you _______ someone to deliver this package? (โน้มน้าว – สังเกต 'to deliver')", opts: ['let','make','have','get'], ans: 'get', hint: "Persuade/convince + TO → GET. The word 'to deliver' confirms the answer is GET." },
+  { q: "She _______ her nails done at the salon. (passive – ไม่ระบุคนทำ)", opts: ['made','had','let','got'], ans: 'had', altAns: 'got', hint: 'Passive causative (HAVE/GET + thing + V3) → had or got are both correct' },
+  { q: "My parents don't _______ me stay out after midnight. (อนุญาต)", opts: ['make','have','get','let'], ans: 'let', hint: 'Permit/allow → LET (no TO needed)' },
+  { q: "He _______ his secretary book the flight. (มอบหมาย)", opts: ['made','got','let','had'], ans: 'had', hint: 'Assign formally, secretary agrees to do it → HAVE' }
+];
+
+function buildCausativeA() {
+  const container = document.getElementById('causative-a-questions');
+  container.innerHTML = '';
+  causativeAData.forEach((item, i) => {
+    const block = document.createElement('div');
+    block.className = 'question-block';
+    block.innerHTML = `<div class="question-text">${i+1}. ${item.q}</div>
+    <div class="options">
+      ${item.opts.map(o => `<button class="option-btn" onclick="selectCausA(this, ${i}, '${o}')" data-idx="${i}" data-val="${o}">
+        <span class="option-letter">${o[0].toUpperCase()}</span>${o}
+      </button>`).join('')}
+    </div>
+    <div id="ca-fb-${i}" class="feedback"></div>`;
+    container.appendChild(block);
+  });
+}
+buildCausativeA();
+
+let causativeASelected = {};
+function selectCausA(btn, idx, val) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`.option-btn[data-idx="${idx}"]`).forEach(b => b.style.borderColor = '');
+  causativeASelected[idx] = val;
+  btn.style.borderColor = 'var(--teal)';
+  btn.style.background = 'var(--teal-light)';
+}
+
+function checkCausativeA() {
+  let correct = 0;
+  causativeAData.forEach((item, i) => {
+    const selected = causativeASelected[i];
+    const btns = document.querySelectorAll(`.option-btn[data-idx="${i}"]`);
+    const fb = document.getElementById(`ca-fb-${i}`);
+    const isCorrect = selected === item.ans || (item.altAns && selected === item.altAns);
+    btns.forEach(b => {
+      b.disabled = true;
+      b.style.background = ''; b.style.borderColor = '';
+      if(b.dataset.val === item.ans || (item.altAns && b.dataset.val === item.altAns)) { b.classList.add('correct'); b.querySelector('.option-letter').style.background='var(--teal)'; b.querySelector('.option-letter').style.color='white'; }
+      if(selected && b.dataset.val === selected && !isCorrect) b.classList.add('wrong');
+    });
+    if(isCorrect) {
+      correct++;
+      fb.className = 'feedback correct-fb show';
+      fb.textContent = item.altAns ? `✓ Correct! (Both "${item.ans}" and "${item.altAns}" are accepted)` : '✓ Correct!';
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = item.altAns ? `✗ Answer: "${item.ans}" or "${item.altAns}". Tip: ${item.hint}` : `✗ Answer: "${item.ans}". Tip: ${item.hint}`;
+    }
+  });
+  saveScore('causativeA', correct, causativeAData.length);
+  showScoreBox('causative-a-score', correct, causativeAData.length);
+}
+
+function resetCausativeA() {
+  causativeASelected = {};
+  buildCausativeA();
+  document.getElementById('causative-a-score').classList.remove('show');
+  scores.causativeA = null;
+}
+
+// ============================================================
+// ERROR CORRECTION
+// ============================================================
+const ecAnswers = [
+  { id: 'ec1', correct: 'She made him clean the room.', hint: 'Remove "to" after MAKE' },
+  { id: 'ec2', correct: 'I got my car fixed yesterday.', hint: 'Use V3 (fixed) for passive causative' },
+  { id: 'ec3', correct: 'They let her go home early.', hint: 'Remove "to" after LET' }
+];
+function checkErrorCorrection() {
+  ecAnswers.forEach(item => {
+    const input = document.getElementById(item.id);
+    const fb = document.getElementById(item.id+'-fb');
+    const val = input.value.trim();
+    if(val.toLowerCase() === item.correct.toLowerCase()) {
+      input.classList.remove('wrong'); input.classList.add('correct');
+      fb.className = 'feedback correct-fb show'; fb.textContent = '✓ Correct!';
+    } else {
+      input.classList.remove('correct'); input.classList.add('wrong');
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ Correct: "${item.correct}" — Tip: ${item.hint}`;
+    }
+    input.disabled = true;
+  });
+}
+function resetErrorCorrection() {
+  ecAnswers.forEach(item => {
+    const input = document.getElementById(item.id);
+    const fb = document.getElementById(item.id+'-fb');
+    input.value = ''; input.disabled = false;
+    input.classList.remove('correct','wrong');
+    fb.className = 'feedback'; fb.textContent = '';
+  });
+}
+
+// ============================================================
+// PHRASAL VERBS
+// ============================================================
+const phrasalData = [
+  { q: '1. I need to _______ sugar. My doctor said it\'s bad for my health.', hint: '(reduce)', ans: 'cut down', accept: ['cut down on','cut down'] },
+  { q: '2. Don\'t _______ me _______! I\'m counting on you.', hint: '(disappoint)', ans: 'let down', accept: ['let me down','let down'] },
+  { q: '3. The car _______ on the highway. We had to call for help.', hint: '(stop working)', ans: 'broke down', accept: ['broke down'] },
+  { q: '4. She _______ yoga last month and loves it.', hint: '(start a hobby)', ans: 'took up', accept: ['took up'] },
+  { q: '5. Please _______ the music. The baby is sleeping.', hint: '(lower volume)', ans: 'turn down', accept: ['turn down'] }
+];
+function buildPhrasal() {
+  const c = document.getElementById('phrasal-questions');
+  c.innerHTML = '';
+  phrasalData.forEach((item, i) => {
+    c.innerHTML += `<div class="fill-row">
+      <div class="fill-q">${item.q} <span class="fill-hint">${item.hint}</span></div>
+      <div class="fill-input-row">
+        <input class="fill-input" id="pv-${i}" placeholder="phrasal verb…">
+      </div>
+      <div id="pv-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildPhrasal();
+
+function checkPhrasal() {
+  let correct = 0;
+  phrasalData.forEach((item, i) => {
+    const input = document.getElementById(`pv-${i}`);
+    const fb = document.getElementById(`pv-fb-${i}`);
+    const val = input.value.trim().toLowerCase();
+    const ok = item.accept.some(a => val === a.toLowerCase() || val.replace(/\s+/g,' ') === a.toLowerCase().replace(/\s+/g,' '));
+    input.disabled = true;
+    if(ok) {
+      correct++;
+      input.classList.add('correct');
+      fb.className = 'feedback correct-fb show'; fb.textContent = '✓ Correct!';
+    } else {
+      input.classList.add('wrong');
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ Answer: "${item.ans}"`;
+    }
+  });
+  saveScore('phrasal', correct, phrasalData.length);
+  showScoreBox('phrasal-score', correct, phrasalData.length);
+}
+function resetPhrasal() {
+  scores.phrasal = null;
+  buildPhrasal();
+  document.getElementById('phrasal-score').classList.remove('show');
+}
+
+// ============================================================
+// GERUND & INFINITIVES
+// ============================================================
+const gerundData = [
+  { q: '1. I enjoy _______ Thai food.', a: 'cooking', b: 'to cook', ans: 'cooking' },
+  { q: '2. She decided _______ abroad next year.', a: 'studying', b: 'to study', ans: 'to study' },
+  { q: '3. He suggested _______ to the new restaurant.', a: 'going', b: 'to go', ans: 'going' },
+  { q: '4. Don\'t forget _______ the door before you leave.', a: 'locking', b: 'to lock', ans: 'to lock' },
+  { q: '5. They avoided _______ eye contact.', a: 'making', b: 'to make', ans: 'making' },
+  { q: '6. We hope _______ Japan someday.', a: 'visiting', b: 'to visit', ans: 'to visit' },
+  { q: '7. I can\'t imagine _______ without music.', a: 'living', b: 'to live', ans: 'living' },
+  { q: '8. He promised _______ on time.', a: 'coming', b: 'to come', ans: 'to come' }
+];
+function buildGerund() {
+  const c = document.getElementById('gerund-questions');
+  c.innerHTML = '';
+  gerundData.forEach((item, i) => {
+    c.innerHTML += `<div class="question-block">
+      <div class="question-text">${item.q}</div>
+      <div class="options" style="flex-direction:row;flex-wrap:wrap;">
+        <button class="option-btn" style="flex:1;min-width:120px;" onclick="selectGer(this,${i},'${item.a}')" data-gidx="${i}" data-gval="${item.a}">
+          <span class="option-letter">A</span>${item.a}
+        </button>
+        <button class="option-btn" style="flex:1;min-width:120px;" onclick="selectGer(this,${i},'${item.b}')" data-gidx="${i}" data-gval="${item.b}">
+          <span class="option-letter">B</span>${item.b}
+        </button>
+      </div>
+      <div id="ger-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildGerund();
+let gerundSelected = {};
+function selectGer(btn, idx, val) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`[data-gidx="${idx}"]`).forEach(b => { b.style.background=''; b.style.borderColor=''; });
+  gerundSelected[idx] = val;
+  btn.style.background = 'var(--teal-light)';
+  btn.style.borderColor = 'var(--teal)';
+}
+function checkGerund() {
+  let correct = 0;
+  gerundData.forEach((item, i) => {
+    const sel = gerundSelected[i];
+    const btns = document.querySelectorAll(`[data-gidx="${i}"]`);
+    const fb = document.getElementById(`ger-fb-${i}`);
+    btns.forEach(b => {
+      b.disabled = true;
+      b.style.background = ''; b.style.borderColor = '';
+      if(b.dataset.gval === item.ans) { b.classList.add('correct'); }
+      if(sel && b.dataset.gval === sel && sel !== item.ans) b.classList.add('wrong');
+    });
+    if(sel === item.ans) {
+      correct++;
+      fb.className = 'feedback correct-fb show'; fb.textContent = '✓ Correct!';
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ Answer: "${item.ans}"`;
+    }
+  });
+  saveScore('gerund', correct, gerundData.length);
+  showScoreBox('gerund-score', correct, gerundData.length);
+}
+function resetGerund() {
+  gerundSelected = {};
+  scores.gerund = null;
+  buildGerund();
+  document.getElementById('gerund-score').classList.remove('show');
+}
+
+
+// ============================================================
+// -ING FUNCTION EXERCISE
+// ============================================================
+const ingData = [
+  {
+    sentence: '<span class="ing-highlight">Swimming</span> is good exercise.',
+    word: 'Swimming',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Gerund',
+    explain: '"Swimming" acts as the subject of the sentence — it functions as a noun, so it is a Gerund.'
+  },
+  {
+    sentence: 'She is <span class="ing-highlight">eating</span> lunch right now.',
+    word: 'eating',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Verb',
+    explain: '"eating" is part of the present continuous tense (is + eating) — it functions as a Verb.'
+  },
+  {
+    sentence: 'That was a really <span class="ing-highlight">boring</span> movie.',
+    word: 'boring',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Adjective',
+    explain: '"boring" describes/modifies the noun "movie" — it functions as an Adjective.'
+  },
+  {
+    sentence: 'I enjoy <span class="ing-highlight">reading</span> in my free time.',
+    word: 'reading',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Gerund',
+    explain: '"reading" is the object of the verb "enjoy" — it functions as a noun (Gerund).'
+  },
+  {
+    sentence: 'He was <span class="ing-highlight">sleeping</span> when I called.',
+    word: 'sleeping',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Verb',
+    explain: '"sleeping" is part of the past continuous tense (was + sleeping) — it functions as a Verb.'
+  },
+  {
+    sentence: 'This is an <span class="ing-highlight">interesting</span> book.',
+    word: 'interesting',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Adjective',
+    explain: '"interesting" describes/modifies the noun "book" — it functions as an Adjective.'
+  },
+  {
+    sentence: '<span class="ing-highlight">Cooking</span> Thai food is my hobby.',
+    word: 'Cooking',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Gerund',
+    explain: '"Cooking Thai food" is the subject of the sentence — it functions as a noun (Gerund).'
+  },
+  {
+    sentence: 'Look at those <span class="ing-highlight">smiling</span> children!',
+    word: 'smiling',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Adjective',
+    explain: '"smiling" describes/modifies the noun "children" — it functions as an Adjective.'
+  },
+  {
+    sentence: 'They are <span class="ing-highlight">planning</span> a surprise party.',
+    word: 'planning',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Verb',
+    explain: '"planning" is part of the present continuous tense (are + planning) — it functions as a Verb.'
+  },
+  {
+    sentence: 'She is good at <span class="ing-highlight">solving</span> problems.',
+    word: 'solving',
+    opts: ['Gerund','Verb','Adjective'],
+    ans: 'Gerund',
+    explain: '"solving" comes after the preposition "at" — after any preposition, always use Gerund (-ing).'
+  }
+];
+
+const ingColors = { 'Gerund': '#2a9d8f', 'Verb': '#e76f51', 'Adjective': '#9b5de5' };
+const ingBg    = { 'Gerund': '#e8f5f3', 'Verb': '#fdeee9', 'Adjective': '#f3eeff' };
+
+function buildIng() {
+  const c = document.getElementById('ing-questions');
+  c.innerHTML = '';
+  ingData.forEach((item, i) => {
+    c.innerHTML += `<div class="question-block">
+      <div style="font-size:13px;color:var(--muted);font-weight:700;margin-bottom:6px;">Question ${i+1} of ${ingData.length}</div>
+      <div class="question-text" style="font-size:16px;line-height:1.8;">${item.sentence}</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;">What is the function of "<strong>${item.word}</strong>" in this sentence?</div>
+      <div class="options" style="flex-direction:row;flex-wrap:wrap;gap:10px;">
+        ${item.opts.map(o => `<button class="ing-opt-btn" onclick="selectIng(this,${i},'${o}')"
+          data-iidx="${i}" data-ival="${o}"
+          style="flex:1;min-width:100px;padding:12px 8px;border:2px solid var(--warm);border-radius:12px;
+                 font-family:'Nunito',sans-serif;font-size:14px;font-weight:800;cursor:pointer;
+                 background:var(--cream);color:var(--navy);transition:all 0.2s;text-align:center;">
+          ${o === 'Gerund' ? '📝' : o === 'Verb' ? '⚡' : '🎨'} ${o}
+        </button>`).join('')}
+      </div>
+      <div id="ing-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildIng();
+
+let ingSelected = {};
+function selectIng(btn, idx, val) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`[data-iidx="${idx}"]`).forEach(b => {
+    b.style.background = 'var(--cream)';
+    b.style.borderColor = 'var(--warm)';
+    b.style.color = 'var(--navy)';
+  });
+  ingSelected[idx] = val;
+  btn.style.background = ingBg[val];
+  btn.style.borderColor = ingColors[val];
+  btn.style.color = ingColors[val];
+}
+
+function checkIng() {
+  let correct = 0;
+  ingData.forEach((item, i) => {
+    const sel = ingSelected[i];
+    const btns = document.querySelectorAll(`[data-iidx="${i}"]`);
+    const fb = document.getElementById(`ing-fb-${i}`);
+    btns.forEach(b => {
+      b.disabled = true;
+      b.style.background = 'var(--cream)';
+      b.style.borderColor = 'var(--warm)';
+      b.style.color = 'var(--navy)';
+      if(b.dataset.ival === item.ans) {
+        b.style.background = ingBg[item.ans];
+        b.style.borderColor = ingColors[item.ans];
+        b.style.color = ingColors[item.ans];
+      }
+      if(sel && b.dataset.ival === sel && sel !== item.ans) {
+        b.style.background = '#fdeeed';
+        b.style.borderColor = '#e63946';
+        b.style.color = '#c0392b';
+      }
+    });
+    if(sel === item.ans) {
+      correct++;
+      fb.className = 'feedback correct-fb show';
+      fb.innerHTML = `✓ Correct! <span style="font-weight:600;">${item.explain}</span>`;
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.innerHTML = `✗ Answer: <strong>${item.ans}</strong>. ${item.explain}`;
+    }
+  });
+  saveScore('ing', correct, ingData.length);
+  showScoreBox('ing-score', correct, ingData.length);
+}
+
+function resetIng() {
+  ingSelected = {};
+  scores.ing = null;
+  buildIng();
+  document.getElementById('ing-score').classList.remove('show');
+}
+
+// ============================================================
+// DRAG & DROP (Click-based)
+// ============================================================
+const dragSentences = [
+  { words: ['Could','you','help','me','carry','this bag,','please?'], answer: 'Could you help me carry this bag, please?' },
+  { words: ['Would','you','mind','explaining','that','again?'], answer: 'Would you mind explaining that again?' },
+  { words: ['Can','you','open','the window','for','me?'], answer: 'Can you open the window for me?' },
+  { words: ['Could','you','please','turn off','the lights','when','you leave?'], answer: 'Could you please turn off the lights when you leave?' },
+  { words: ['Would','you','mind','not','playing','music','so loudly?'], answer: 'Would you mind not playing music so loudly?' },
+  { words: ['Do','you','mind','helping','me','with','this exercise?'], answer: 'Do you mind helping me with this exercise?' }
+];
+
+let dragState = [];
+
+function shuffleArr(arr) {
+  const a = [...arr];
+  for(let i=a.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]; }
+  return a;
+}
+
+function buildDrag() {
+  const c = document.getElementById('drag-sentences');
+  c.innerHTML = '';
+  dragState = dragSentences.map(s => ({ placed: [], bank: shuffleArr(s.words) }));
+  dragSentences.forEach((s, si) => {
+    c.innerHTML += `<div class="drag-sentence" id="drag-${si}">
+      <div class="drag-sentence-num">Sentence ${si+1}</div>
+      <div class="drop-zone" id="zone-${si}"></div>
+      <div class="word-bank" id="bank-${si}"></div>
+      <div id="drag-fb-${si}" class="drag-feedback"></div>
+    </div>`;
+  });
+  dragSentences.forEach((s, si) => renderDragState(si));
+}
+
+function renderDragState(si) {
+  const zone = document.getElementById(`zone-${si}`);
+  const bank = document.getElementById(`bank-${si}`);
+  const state = dragState[si];
+  zone.innerHTML = '';
+  bank.innerHTML = '';
+  state.placed.forEach((w, wi) => {
+    const span = document.createElement('span');
+    span.className = 'dropped-word';
+    span.innerHTML = `${w}<button class="remove-word" onclick="removeWord(${si},${wi})">×</button>`;
+    zone.appendChild(span);
+  });
+  state.bank.forEach((w, wi) => {
+    const chip = document.createElement('span');
+    chip.className = 'word-chip' + (state.placed.includes(w) && !state.bank.filter((x,ii)=>ii!==wi&&x===w).length ? ' used' : '');
+    chip.textContent = w;
+    chip.onclick = () => placeWord(si, wi);
+    bank.appendChild(chip);
+  });
+}
+
+function placeWord(si, wi) {
+  const state = dragState[si];
+  const word = state.bank[wi];
+  const used = state.placed.filter(w=>w===word).length;
+  const available = state.bank.filter(w=>w===word).length;
+  if(used >= available) return;
+  state.placed.push(word);
+  renderDragState(si);
+}
+
+function removeWord(si, wi) {
+  dragState[si].placed.splice(wi, 1);
+  renderDragState(si);
+}
+
+buildDrag();
+
+function checkAllDrag() {
+  let correct = 0;
+  dragSentences.forEach((s, si) => {
+    const placed = dragState[si].placed.join(' ');
+    const fb = document.getElementById(`drag-fb-${si}`);
+    if(placed.toLowerCase() === s.answer.toLowerCase()) {
+      correct++;
+      fb.className = 'drag-feedback show';
+      fb.style.color = '#1a6b60'; fb.style.background = '#e8f7f2';
+      fb.style.padding = '8px 12px'; fb.style.borderRadius = '8px';
+      fb.textContent = '✓ Correct!';
+    } else {
+      fb.className = 'drag-feedback show';
+      fb.style.color = '#c0392b'; fb.style.background = '#fdeeed';
+      fb.style.padding = '8px 12px'; fb.style.borderRadius = '8px';
+      fb.textContent = `✗ Answer: "${s.answer}"`;
+    }
+  });
+  saveScore('drag', correct, dragSentences.length);
+  showScoreBox('drag-score', correct, dragSentences.length);
+}
+
+function resetAllDrag() {
+  scores.drag = null;
+  buildDrag();
+  document.getElementById('drag-score').classList.remove('show');
+}
+
+// ============================================================
+// READING — MCQ
+// ============================================================
+const readingMCQData = [
+  { q: '1. When was Google Glass first introduced to the public?', opts: ['2000','2003','2013','2019'], ans: 2, explain: '2013 — stated in the first sentence of the passage.' },
+  { q: '2. Which of the following was NOT a feature of Google Glass?', opts: ['Taking pictures','Recording videos','Using voice commands','Making phone calls automatically'], ans: 3, explain: '"Making phone calls automatically" is not mentioned in the passage.' },
+  { q: '3. Why did people think Google Glass violated privacy?', opts: ['It could track the user\'s location.','Users could secretly record videos and take pictures.','It shared personal data automatically.','It could listen to private conversations.'], ans: 1, explain: 'The passage says users could take pictures and videos of anything they saw.' },
+  { q: '4. What is the main reason Nokia launched the N-Gage in 2003?', opts: ['To replace older smartphone models','To compete directly with Google Glass','To attract younger customers who liked gaming','To reduce manufacturing costs'], ans: 2, explain: 'Nokia wanted to gain younger customers by combining a phone and gaming device.' },
+  { q: '5. Which best describes why the N-Gage was considered a failure?', opts: ['Too expensive and violated privacy.','Awkward controls, few games, and poor battery life.','Popular only with adults, not teens.','Nokia stopped it before official release.'], ans: 1, explain: 'The passage lists: awkward controls, poor functionality, few games, poor battery life.' },
+  { q: '6. What do Google Glass and the Nokia N-Gage have in common?', opts: ['Both released the same year.','Both designed mainly for teenagers.','Both were innovative ideas that failed in the market.','Both companies stopped developing technology after failure.'], ans: 2, explain: 'Both were innovative, praised before launch, but ultimately failed commercially.' }
+];
+
+function buildReadingMCQ() {
+  const c = document.getElementById('reading-mcq');
+  c.innerHTML = '';
+  readingMCQData.forEach((item, i) => {
+    c.innerHTML += `<div class="question-block">
+      <div class="question-text">${item.q}</div>
+      <div class="options">
+        ${item.opts.map((o, oi) => `<button class="option-btn" onclick="selectRMCQ(this,${i},${oi})" data-ri="${i}" data-ro="${oi}">
+          <span class="option-letter">${String.fromCharCode(65+oi)}</span>${o}
+        </button>`).join('')}
+      </div>
+      <div id="rmcq-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildReadingMCQ();
+let rmcqSelected = {};
+function selectRMCQ(btn, i, oi) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`[data-ri="${i}"]`).forEach(b => { b.style.background=''; b.style.borderColor=''; });
+  rmcqSelected[i] = oi;
+  btn.style.background = 'var(--teal-light)'; btn.style.borderColor = 'var(--teal)';
+}
+function checkReadingMCQ() {
+  let correct = 0;
+  readingMCQData.forEach((item, i) => {
+    const sel = rmcqSelected[i];
+    const btns = document.querySelectorAll(`[data-ri="${i}"]`);
+    const fb = document.getElementById(`rmcq-fb-${i}`);
+    btns.forEach(b => {
+      b.disabled = true; b.style.background=''; b.style.borderColor='';
+      if(parseInt(b.dataset.ro) === item.ans) b.classList.add('correct');
+      if(sel !== undefined && parseInt(b.dataset.ro) === sel && sel !== item.ans) b.classList.add('wrong');
+    });
+    if(sel === item.ans) {
+      correct++;
+      fb.className = 'feedback correct-fb show'; fb.textContent = `✓ Correct! ${item.explain}`;
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ Answer: ${String.fromCharCode(65+item.ans)}. ${item.explain}`;
+    }
+  });
+  saveScore('readingMCQ', correct, readingMCQData.length);
+  showScoreBox('reading-mcq-score', correct, readingMCQData.length);
+}
+function resetReadingMCQ() {
+  rmcqSelected = {}; scores.readingMCQ = null;
+  buildReadingMCQ();
+  document.getElementById('reading-mcq-score').classList.remove('show');
+}
+
+// ============================================================
+// TRUE / FALSE
+// ============================================================
+const tfData = [
+  { stmt: 'Google Glass could only be used indoors because it needed a Wi-Fi connection.', ans: false, explain: 'The passage never mentions any Wi-Fi or indoor restriction for Google Glass.' },
+  { stmt: "Nokia's first smartphone models were popular with adult customers.", ans: true, explain: 'The passage states: "The first smartphone models created by Nokia\'s developers were popular with adults."' },
+  { stmt: 'The N-Gage was still being produced after Nokia officially declared it a failure in 2005.', ans: false, explain: 'Nokia stopped production in 2005 — the same year it declared the N-Gage a failure.' },
+  { stmt: 'One reason Google Glass was criticized was that it cost more than most smartphones at the time.', ans: true, explain: 'The passage says at $1,500, people could buy a much cheaper smartphone that did the same things.' }
+];
+function buildTF() {
+  const c = document.getElementById('reading-tf');
+  c.innerHTML = '';
+  tfData.forEach((item, i) => {
+    c.innerHTML += `<div class="tf-block">
+      <div class="tf-statement">${i+1}. ${item.stmt}</div>
+      <div class="tf-btns">
+        <button class="tf-btn true-btn" onclick="selectTF(this,${i},true)" data-ti="${i}" data-tv="true">✓ True</button>
+        <button class="tf-btn false-btn" onclick="selectTF(this,${i},false)" data-ti="${i}" data-tv="false">✗ False</button>
+      </div>
+      <div id="tf-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildTF();
+let tfSelected = {};
+function selectTF(btn, i, val) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`[data-ti="${i}"]`).forEach(b => { b.style.background='var(--cream)'; b.style.borderColor='var(--warm)'; });
+  tfSelected[i] = val;
+  btn.style.background = 'var(--teal-light)'; btn.style.borderColor = 'var(--teal)';
+}
+function checkTF() {
+  let correct = 0;
+  tfData.forEach((item, i) => {
+    const sel = tfSelected[i];
+    const btns = document.querySelectorAll(`[data-ti="${i}"]`);
+    const fb = document.getElementById(`tf-fb-${i}`);
+    btns.forEach(b => {
+      b.disabled = true; b.style.background='var(--cream)'; b.style.borderColor='var(--warm)';
+      const bval = b.dataset.tv === 'true';
+      if(bval === item.ans) b.classList.add('correct');
+      if(sel !== undefined && bval === sel && sel !== item.ans) b.classList.add('wrong');
+    });
+    if(sel === item.ans) {
+      correct++;
+      fb.className = 'feedback correct-fb show'; fb.textContent = `✓ Correct! ${item.explain}`;
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ ${item.ans ? 'True' : 'False'}. ${item.explain}`;
+    }
+  });
+  saveScore('readingTF', correct, tfData.length);
+  showScoreBox('tf-score', correct, tfData.length);
+}
+function resetTF() {
+  tfSelected = {}; scores.readingTF = null;
+  buildTF();
+  document.getElementById('tf-score').classList.remove('show');
+}
+
+// ============================================================
+// MIXED TEST
+// ============================================================
+const mixedData = [
+  { q: '1. The doctor _______ me _______ smoking immediately.', opts: ['made / stopped','got / to stop','had / stop','let / stopping'], ans: 1, explain: 'GET + object + TO + V1 (active causative structure).' },
+  { q: '2. I need _______ my passport photo _______.',opts:['get / took','to get / taken','getting / take','to have / take'], ans: 1, explain: 'TO GET + noun + V3 (passive causative = the photo will be taken by someone else).' },
+  { q: '3. She enjoys _______ but she\'s decided _______ a healthier lifestyle.', opts: ['eating / leading','to eat / leading','eating / to lead','to eat / to lead'], ans: 2, explain: 'enjoy → Gerund; decide → Infinitive.' },
+  { q: '4. The engine _______ on our way to the airport.', opts: ['broke down','let down','cut down','wore down'], ans: 0, explain: '"Broke down" = stopped working (phrasal verb with DOWN).' },
+  { q: '5. Would you mind _______ the TV? I\'m trying to work.', opts: ['to turn down','turning down','turn down','turned down'], ans: 1, explain: 'After "Would you mind", always use Gerund (-ing).' }
+];
+function buildMixed() {
+  const c = document.getElementById('mixed-questions');
+  c.innerHTML = '';
+  mixedData.forEach((item, i) => {
+    c.innerHTML += `<div class="question-block">
+      <div class="question-text">${item.q}</div>
+      <div class="options">
+        ${item.opts.map((o, oi) => `<button class="option-btn" onclick="selectMixed(this,${i},${oi})" data-mi="${i}" data-mo="${oi}">
+          <span class="option-letter">${String.fromCharCode(65+oi)}</span>${o}
+        </button>`).join('')}
+      </div>
+      <div id="mix-fb-${i}" class="feedback"></div>
+    </div>`;
+  });
+}
+buildMixed();
+let mixedSelected = {};
+function selectMixed(btn, i, oi) {
+  if(btn.disabled) return;
+  document.querySelectorAll(`[data-mi="${i}"]`).forEach(b => { b.style.background=''; b.style.borderColor=''; });
+  mixedSelected[i] = oi;
+  btn.style.background = 'var(--teal-light)'; btn.style.borderColor = 'var(--teal)';
+}
+function checkMixed() {
+  let correct = 0;
+  mixedData.forEach((item, i) => {
+    const sel = mixedSelected[i];
+    const btns = document.querySelectorAll(`[data-mi="${i}"]`);
+    const fb = document.getElementById(`mix-fb-${i}`);
+    btns.forEach(b => {
+      b.disabled = true; b.style.background=''; b.style.borderColor='';
+      if(parseInt(b.dataset.mo) === item.ans) b.classList.add('correct');
+      if(sel !== undefined && parseInt(b.dataset.mo) === sel && sel !== item.ans) b.classList.add('wrong');
+    });
+    if(sel === item.ans) {
+      correct++;
+      fb.className = 'feedback correct-fb show'; fb.textContent = `✓ Correct! ${item.explain}`;
+    } else {
+      fb.className = 'feedback wrong-fb show';
+      fb.textContent = `✗ Answer: ${String.fromCharCode(65+item.ans)}. ${item.explain}`;
+    }
+  });
+  saveScore('mixed', correct, mixedData.length);
+  showScoreBox('mixed-score', correct, mixedData.length);
+}
+function resetMixed() {
+  mixedSelected = {}; scores.mixed = null;
+  buildMixed();
+  document.getElementById('mixed-score').classList.remove('show');
+}
+
+// ============================================================
+// SCORE BOX
+// ============================================================
+function showScoreBox(id, correct, total) {
+  const pct = Math.round(correct/total*100);
+  const box = document.getElementById(id);
+  let msg = '';
+  if(pct === 100) msg = '🌟 Perfect score! Amazing work!';
+  else if(pct >= 80) msg = '🎉 Great job! Almost there!';
+  else if(pct >= 60) msg = '👍 Good effort! Review the wrong ones.';
+  else msg = '💪 Keep practicing! You\'ve got this!';
+  box.innerHTML = `<div class="score-number">${correct}/${total}</div>
+    <div class="score-label">${pct}% correct</div>
+    <div class="score-msg">${msg}</div>`;
+  box.className = 'score-box show';
+  box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+}
+
+// ============================================================
+// DASHBOARD
+// ============================================================
+function updateDashboard() {
+  const c = document.getElementById('dashboard-content');
+  const labels = {
+    causativeA: 'Causative Verbs (Part A)',
+    phrasal: 'Phrasal Verbs',
+    gerund: 'Gerund & Infinitives',
+    ing: '-ing Function',
+    drag: 'Making Requests',
+    readingMCQ: 'Reading — MCQ',
+    readingTF: 'Reading — True/False',
+    mixed: 'Mixed Test'
+  };
+  const topicMap = {
+    causativeA: 'Causative Verbs',
+    phrasal: 'Phrasal Verbs',
+    gerund: 'Gerund & Infinitives',
+    ing: '-ing Function',
+    drag: 'Making Requests',
+    readingMCQ: 'Reading',
+    readingTF: 'Reading',
+    mixed: 'Mixed'
+  };
+
+  const completed = Object.keys(scores).filter(k => scores[k] !== null);
+  if(completed.length === 0) {
+    c.innerHTML = '<p style="color:var(--muted);font-size:14px;">No exercises completed yet. Start from the tabs above! 👆</p>';
+    document.getElementById('weak-topics-card').style.display = 'none';
+    return;
+  }
+
+  let html = '';
+  completed.forEach(k => {
+    const s = scores[k];
+    const pct = s.pct;
+    const color = pct >= 80 ? '#2a9d8f' : pct >= 60 ? '#e9c46a' : '#e76f51';
+    html += `<div class="score-topic-row">
+      <span style="font-size:14px;">${labels[k]}</span>
+      <div class="score-bar-wrap">
+        <div class="score-bar"><div class="score-bar-fill" style="width:${pct}%;background:${color};"></div></div>
+        <span style="font-size:13px;font-weight:700;min-width:50px;text-align:right;">${s.correct}/${s.total} (${pct}%)</span>
+      </div>
+    </div>`;
+  });
+  c.innerHTML = html;
+
+  // Weak topics
+  const weak = completed.filter(k => scores[k].pct < 70);
+  const weakCard = document.getElementById('weak-topics-card');
+  const weakList = document.getElementById('weak-topics-list');
+  if(weak.length > 0) {
+    weakCard.style.display = 'block';
+    const weakTopics = [...new Set(weak.map(k => topicMap[k]))];
+    weakList.innerHTML = weakTopics.map(t =>
+      `<div style="display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--warm);font-size:14px;">
+        <span style="font-size:18px;">🔁</span>
+        <span>Review <strong>${t}</strong> — go back to the Review tab and re-read the key tips!</span>
+      </div>`
+    ).join('');
+  } else {
+    weakCard.style.display = 'none';
+  }
+}
+</script>
+</body>
+</html>
